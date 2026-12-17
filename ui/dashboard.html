@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BitChute Tools</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="../icons/icon48.png" alt="" class="brand-icon" width="36" height="36">
+      <div>
+        <h1>BitChute Tools</h1>
+        <p>Bulk channel downloader</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" class="tab is-active" data-tab="mass-download" id="tab-btn-mass">Mass Download</button>
+      <button type="button" class="tab" data-tab="queue" id="tab-btn-queue">Queue <span id="queue-badge" class="badge" hidden>0</span></button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="panel-mass-download" class="panel">
+      <div class="card lookup-card">
+        <form id="channel-form" autocomplete="off">
+          <label for="channel-input" class="field-label">Channel name, slug, ID, or URL</label>
+          <div class="lookup-row">
+            <input
+              id="channel-input"
+              name="channel"
+              type="text"
+              placeholder="e.g. bitcoin or https://www.bitchute.com/channel/bitcoin/"
+              spellcheck="false"
+              autofocus>
+            <button id="fetch-btn" type="submit" class="btn btn-primary">Find videos</button>
+          </div>
+        </form>
+        <p class="hint">Videos are found through BitChute's API. Each download is started by opening the video's player and clicking its download button.</p>
+        <p id="lookup-error" class="alert alert-error" role="alert" hidden></p>
+      </div>
+
+      <div id="channel-result" class="card" hidden>
+        <div class="channel-head">
+          <img id="channel-avatar" class="channel-avatar" src="" alt="" width="64" height="64" referrerpolicy="no-referrer" hidden>
+          <div class="channel-info">
+            <h2 id="channel-name" class="channel-name"></h2>
+            <a id="channel-link" class="channel-link" href="#" target="_blank" rel="noreferrer"></a>
+            <p id="channel-meta" class="channel-meta"></p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <label class="check-all"><input type="checkbox" id="select-all"> <span id="select-all-label">Select all</span></label>
+          <input type="search" id="video-filter" class="filter-input" placeholder="Filter videos by title" aria-label="Filter videos by title">
+          <span id="selected-count" class="selected-count">0 selected</span>
+        </div>
+
+        <div class="toolbar toolbar-actions">
+          <label class="delay-label" for="delay-input">Delay between videos (ms)</label>
+          <input id="delay-input" class="delay-input" type="number" min="200" max="15000" step="100" value="1500">
+          <button id="start-btn" type="button" class="btn btn-primary" disabled>Start download</button>
+        </div>
+
+        <p id="video-list-note" class="list-note" hidden></p>
+        <div id="video-list" class="video-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="panel-queue" class="panel" hidden>
+      <div class="card">
+        <div class="queue-head">
+          <div>
+            <p class="eyebrow">Queue</p>
+            <h2 id="queue-title">No queue yet</h2>
+            <p id="queue-subtitle" class="muted">Start a mass download to see progress here.</p>
+          </div>
+          <div class="queue-actions">
+            <button id="pause-btn" type="button" class="btn btn-ghost" hidden>Pause</button>
+            <button id="resume-btn" type="button" class="btn btn-primary" hidden>Resume</button>
+            <button id="retry-btn" type="button" class="btn btn-ghost" hidden>Retry failed</button>
+            <button id="cancel-btn" type="button" class="btn btn-danger" hidden>Cancel</button>
+            <button id="clear-btn" type="button" class="btn btn-ghost" hidden>Clear</button>
+          </div>
+        </div>
+
+        <div id="queue-progress-wrap" class="progress-wrap" hidden>
+          <div class="progress-track"><div id="queue-progress-bar" class="progress-bar"></div></div>
+          <div id="queue-progress-text" class="progress-text"></div>
+        </div>
+
+        <div id="queue-stats" class="stats" hidden>
+          <span class="stat"><strong id="stat-total">0</strong> total</span>
+          <span class="stat"><strong id="stat-pending">0</strong> waiting</span>
+          <span class="stat"><strong id="stat-active">0</strong> active</span>
+          <span class="stat"><strong id="stat-done">0</strong> done</span>
+          <span class="stat"><strong id="stat-failed">0</strong> failed</span>
+          <span class="stat"><strong id="stat-cancelled">0</strong> cancelled</span>
+        </div>
+
+        <p id="queue-error" class="alert alert-error" role="alert" hidden></p>
+        <div id="queue-current" class="current-item" hidden></div>
+        <div id="queue-list" class="queue-list"></div>
+
+        <div class="queue-footer">
+          <button id="open-folder-btn" type="button" class="btn btn-ghost">Open Downloads folder</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script src="dashboard.js"></script>
+</body>
+</html>

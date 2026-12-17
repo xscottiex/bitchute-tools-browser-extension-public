@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "BitChute Tools",
+  "version": "0.1.0",
+  "description": "Download videos in bulk from any BitChute channel using the player's download button.",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "alarms",
+    "downloads",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.bitchute.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open BitChute Tools",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bitchute.com/video/*"
+      ],
+      "js": [
+        "content/video-page.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.bitchute.com/api/beta9/embed/*",
+        "https://www.bitchute.com/api/beta9/selfembed/*",
+        "https://www.bitchute.com/embed/*"
+      ],
+      "js": [
+        "content/embed-main.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ]
+}

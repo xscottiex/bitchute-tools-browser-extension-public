@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy - BitChute Tools</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      margin: 0 auto;
+      max-width: 760px;
+      padding: 32px 20px 64px;
+      color: #1c1e24;
+      background: #ffffff;
+    }
+    h1 { font-size: 28px; margin-bottom: 4px; }
+    h2 { font-size: 19px; margin-top: 28px; }
+    p, li { font-size: 15px; }
+    .updated { color: #666d7a; margin-top: 0; }
+    code { background: #f2f3f6; padding: 1px 4px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy for BitChute Tools</h1>
+  <p class="updated">Last updated: December 15, 2026</p>
+
+  <p>BitChute Tools is an unofficial browser extension that downloads videos from BitChute channels in bulk. It is not affiliated with, endorsed by, or sponsored by BitChute.</p>
+
+  <h2>Data the extension handles</h2>
+  <p>BitChute Tools does not run developer-operated servers and does not send data to the developer. It has no analytics, advertising, or tracking code.</p>
+  <ul>
+    <li><strong>Channel and video information.</strong> The channel name, slug, ID, or URL entered by the user is sent to BitChute's API to find the channel and load its public video list. The extension reads public video details such as titles, IDs, URLs, thumbnails, durations, and publish dates, and reads the media URL exposed by the video player, so it can show the video list and start downloads. The download queue is stored locally in the browser using <code>chrome.storage.local</code>.</li>
+    <li><strong>Tab information.</strong> The extension uses browser tab information to open and close its own background video tabs, check whether a video tab has loaded, send messages to the video page, and find or focus its own dashboard tab. Tab URLs are read locally for this purpose. They are not stored as browsing history and are not sent to the developer.</li>
+    <li><strong>Downloaded videos.</strong> Video URLs are passed to Chrome's download manager, which saves the files to the user's Downloads folder. The extension does not upload the video files anywhere.</li>
+    <li><strong>Network requests.</strong> Channel lookups, video lists, video pages, and video downloads are requested directly from the user's browser to BitChute's API and video servers. BitChute may receive standard request information such as IP address, browser headers, and requested URLs under BitChute's own privacy policy.</li>
+  </ul>
+
+  <p>The extension does not collect or transmit personally identifiable information, health information, financial and payment information, authentication information, personal communications, location data, user activity monitoring such as clicks or keystrokes, or any other data not described above.</p>
+
+  <h2>How data is used</h2>
+  <p>Data handled by the extension is used only to provide its single purpose: listing a BitChute channel's public videos and downloading the videos selected by the user. The download queue can be cleared from the extension's Queue tab, or by removing the extension and its local data from Chrome.</p>
+
+  <h2>Data sharing and sale</h2>
+  <p>BitChute Tools does not sell, rent, or share user data with third parties. It does not use user data for advertising, profiling, creditworthiness, or lending purposes. Data is not transferred to any developer-controlled servers.</p>
+
+  <h2>Chrome Web Store Limited Use disclosure</h2>
+  <p>The use of information received from Chrome APIs and from the user's browser will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. User data is used only to provide or improve the extension's stated single purpose, is not transferred to third parties except as necessary to provide that feature (requests to BitChute), and is not used for advertising or any unrelated purpose.</p>
+
+  <h2>Security</h2>
+  <p>Requests to BitChute use HTTPS. Queue data is stored locally in Chrome's extension storage on the user's device.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, the updated version will be posted at this URL with a new "Last updated" date.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy can be sent to [your contact email].</p>
+</body>
+</html>
